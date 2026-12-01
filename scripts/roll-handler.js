@@ -22,6 +22,16 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
       //   return this.doRenderItem(this.actor, actionId);
       // }
 
+      // Enter / leave the Noösphere: once, with every selected token (they move together)
+      if (actionTypeId === 'noosphere') {
+        const noosphere = (game.system?.api ?? game.sdm?.api)?.noosphere
+        const first = this.token ?? canvas.tokens.controlled[0]
+        if (!noosphere || !first) return
+        const group = [first, ...canvas.tokens.controlled.filter((token) => token !== first)]
+        await noosphere.toggle(group)
+        return
+      }
+
       const knownCharacters = ['character']
 
       // If single actor is selected

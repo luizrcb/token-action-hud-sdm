@@ -309,6 +309,8 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
 
       const rest = this.#restAction()
       if (rest) actions.push(rest)
+      const noosphere = this.#noosphereAction()
+      if (noosphere) actions.push(noosphere)
 
       if (isDefeated) {
         actions.push({
@@ -427,6 +429,8 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
 
       const rest = this.#restAction()
       if (rest) actions.push(rest)
+      const noosphere = this.#noosphereAction()
+      if (noosphere) actions.push(noosphere)
 
       this.addActions(actions, groupData)
     }
@@ -570,6 +574,29 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
     get #sdmApi () {
       const api = game.system?.api ?? game.sdm?.api
       return api?.items && api?.lights && api?.counters ? api : null
+    }
+
+    /**
+     * Enter or leave the Noösphere, as the token HUD's button: on a scene with the plane, for a token
+     * in it, or one whose effects open the way on a floor with an echo (the Referee: any token).
+     */
+    #noosphereAction () {
+      const api = (game.system?.api ?? game.sdm?.api)?.noosphere
+      const token = this.token?.document ?? this.token
+      const scene = token?.parent
+      if (!api || !scene || !api.level(scene)) return null
+      const inPlane = api.isTokenInPlane(token)
+      if (!inPlane && !game.user.isGM) {
+        if (!api.hasAccess(this.actor)) return null
+        if (!api.forLevel(token.level, scene) && !api.shared(scene)) return null
+      }
+      return {
+        id: `${this.actor.id}-noosphere`,
+        name: coreModule.api.Utils.i18n(inPlane ? 'SDM.Noosphere.Leave' : 'SDM.Noosphere.Enter'),
+        icon1: '<i class="fa-solid fa-brain"></i>',
+        listName: 'Other: Noosphere',
+        encodedValue: ['noosphere', 'noosphere'].join(this.delimiter)
+      }
     }
 
     /** Rest (one week), from the system's rest API. */
