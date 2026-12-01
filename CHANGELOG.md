@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.9.0
+
+Uses the Noösphere API of WTF 1.12 (older system versions keep working without it):
+
+- Other group: **Enter / Leave Noösphere**, for a token in the plane or one whose effects open the way on a floor with an echo (the Referee: any token); every selected token moves together
+
 ## 0.8.0
 
 Uses the forms API of WTF 1.12 (older system versions keep working without it):
