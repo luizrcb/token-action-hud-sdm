@@ -60,6 +60,7 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
       this.#buildInventory()
       this.#buildFeatureRolls()
       this.#buildConsumables()
+      this.#buildTraitUses()
       this.#buildLights()
       this.#buildForms()
       this.#buildItemActions()
@@ -80,6 +81,7 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
       this.#buildInventory()
       this.#buildFeatureRolls()
       this.#buildConsumables()
+      this.#buildTraitUses()
       this.#buildLights()
       this.#buildForms()
       this.#buildItemActions()
@@ -655,8 +657,8 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
       if (!api || !this.items?.size) return
       const actions = []
       for (const [itemId, item] of this.items) {
-        // Only readied: a packed item takes an action to ready first
-        if (!api.items.isUsable(item) || !item.system?.readied) continue
+        // Only readied gear (a packed item takes an action to ready first); traits have their own group
+        if (item.type !== 'gear' || !api.items.isUsable(item) || !item.system?.readied) continue
         const blocked = !!api.items.useBlockedReason(item)
         const resources = item.system.resources
         actions.push({
@@ -678,6 +680,28 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
         })
       }
       if (actions.length) this.addActions(actions, { id: 'consumables', type: 'system' })
+    }
+
+    /** Trait Uses (WTF 1.12): paid with the bearer's life, hero dice or ability points; always at hand. */
+    async #buildTraitUses () {
+      const api = this.#sdmApi
+      if (!api || !this.items?.size) return
+      const actions = []
+      for (const [itemId, item] of this.items) {
+        if (item.type !== 'trait' || !api.items.isUsable(item)) continue
+        actions.push({
+          id: `${itemId}-traituse`,
+          name: item.name,
+          img: coreModule.api.Utils.getImage(item),
+          icon1: '<i class="fa-solid fa-hand-holding-medical"></i>',
+          // Out of uses (its counter): shown, but greyed
+          cssClass: api.items.useBlockedReason(item) ? 'disabled' : '',
+          tooltip: api.items.describeUse?.(item) ?? item.name,
+          listName: `Use: ${item.name}`,
+          encodedValue: ['useItem', itemId].join(this.delimiter)
+        })
+      }
+      if (actions.length) this.addActions(actions, { id: 'traitUses', type: 'system' })
     }
 
     /**

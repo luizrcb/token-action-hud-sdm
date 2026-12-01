@@ -4,6 +4,7 @@
       "armor": "Armor",
       "containers": "Containers",
       "consumables": "Consumables",
+      "traitUses": "Trait Uses",
       "itemActions": "Item actions",
       "equipment": "Equipment",
       "inventory": "Inventory",

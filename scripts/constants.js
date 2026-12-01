@@ -52,6 +52,7 @@ export const GROUP = {
   weapon: { id: 'weapon', name: 'TYPES.Item.weapon', type: 'system' },
   power: { id: 'power', name: 'TYPES.Item.power', type: 'system' },
   consumables: { id: 'consumables', name: 'tokenActionHud.sdm.consumables', type: 'system' },
+  traitUses: { id: 'traitUses', name: 'tokenActionHud.sdm.traitUses', type: 'system' },
   lights: { id: 'lights', name: 'SDM.Light.Label', type: 'system' },
   forms: { id: 'forms', name: 'SDM.Form.Title', type: 'system' },
   itemActions: { id: 'itemActions', name: 'tokenActionHud.sdm.itemActions', type: 'system' },

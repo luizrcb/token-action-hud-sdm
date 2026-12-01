@@ -5,6 +5,7 @@
 Uses the Noösphere API of WTF 1.12 (older system versions keep working without it):
 
 - Other group: **Enter / Leave Noösphere**, for a token in the plane or one whose effects open the way on a floor with an echo (the Referee: any token); every selected token moves together
+- **Trait Uses** group (Inventory): the traits with a Use (Fleshburn, Bone Affinity, Enthrall Human…), paid with the bearer's life, hero dice or ability points; greyed when its uses counter is spent. Existing HUD layouts may need *Reset layout* in the HUD settings to show the new group
 
 ## 0.8.0
 
