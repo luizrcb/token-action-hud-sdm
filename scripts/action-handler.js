@@ -631,7 +631,10 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
         if (system.type !== 'weapon' && has('weapon') && system.weapon?.damage?.base) kinds.push('damage')
         if (system.type !== 'power_album' && has('album') && (system.powers?.length ?? 0) > 0) kinds.push('power_album')
         for (const kind of kinds) {
-          const blocked = system.status === 'broken' || system.resources === 'run_out'
+          const blocked =
+            system.status === 'broken' ||
+            (system.resources === 'run_out' &&
+              !(kind === 'damage' && system.works_when_run_out))
           const label = coreModule.api.Utils.i18n(kind === 'damage' ? 'SDM.Damage' : 'SDM.PowerAlbum')
           actionsByGroup[groups[kind]].push({
             id: `${itemId}-${kind}`,

@@ -152,7 +152,10 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
       const item = actor.items.get(actionId)
 
       const brokenItem = item.system.status === 'broken'
-      const runOutItem = item.system.resources === 'run_out'
+      // Run out, unless it still makes its damage roll (a weapon with "works when run out")
+      const runOutItem =
+        item.system.resources === 'run_out' &&
+        !(item.system.type === 'weapon' && item.system.works_when_run_out)
 
       if (event.button === 2) {
         if (isAlt) {
@@ -217,7 +220,10 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
       const item = actor.items.get(itemId)
       if (!item) return
       if (event.button === 2) return item.sheet.render({ force: true })
-      if (item.system.status === 'broken' || item.system.resources === 'run_out') return
+      const runOutItem =
+        item.system.resources === 'run_out' &&
+        !(kind === 'damage' && item.system.works_when_run_out)
+      if (item.system.status === 'broken' || runOutItem) return
       if (event.altKey) return item.toggleReadied()
       if (!item.system.readied) return
       const label = coreModule.api.Utils.i18n(kind === 'damage' ? 'SDM.Damage' : 'SDM.PowerAlbum')
