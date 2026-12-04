@@ -659,6 +659,7 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
       const api = this.#sdmApi
       if (!api || !this.items?.size) return
       const actions = []
+      const useLabel = coreModule.api.Utils.i18n('SDM.Use.Action')
       for (const [itemId, item] of this.items) {
         // Only readied gear (a packed item takes an action to ready first); traits have their own group
         if (item.type !== 'gear' || !api.items.isUsable(item) || !item.system?.readied) continue
@@ -666,7 +667,7 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
         const resources = item.system.resources
         actions.push({
           id: `${itemId}-use`,
-          name: item.getNameTitle(),
+          name: `${item.getNameTitle()} (${useLabel})`,
           img: coreModule.api.Utils.getImage(item),
           icon1: '<i class="fa-solid fa-hand-holding-medical"></i>',
           icon2:
@@ -719,7 +720,7 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
         for (const action of api.items.actions(item)) {
           actions.push({
             id: `${itemId}-${action.id}`,
-            name: item.name,
+            name: `${item.getNameTitle()} (${action.label})`,
             img: coreModule.api.Utils.getImage(item),
             icon1: `<i class="${action.icon}"></i>`,
             tooltip: action.label,
