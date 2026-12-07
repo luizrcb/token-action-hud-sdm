@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.10.0
+
+- Weapon and bearer: with no token selected, the HUD shows the **bearer** when the assigned character is a paired weapon and the weapon's token is not on the grid (the bearer's items already include the weapon's mirrored gear). A selected token always wins, and a weapon token on the grid keeps the weapon. Needs Token Action HUD Core's *Always show HUD*
+- Actions: the button label says the action (Use, Recharge…) instead of keeping it only in the tooltip
+- Fixed: a run-out weapon with *Damage when run out* keeps its damage roll
+
 ## 0.9.0
 
 Uses the Noösphere API of WTF 1.12 (older system versions keep working without it):
